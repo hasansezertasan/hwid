@@ -11,17 +11,6 @@
 # - Comment alignment would pad trailing comments to the longest entry in the
 #   run, so a single Renovate version bump of a *different* line could break the
 #   gate on a line nothing touched.
-# Scope taplo to the project's own TOML. Without this, `taplo lint`/`format`
-# also walk vendored TOML under .tox/.venv/site-packages/node_modules, which makes
-# `taplo format --check` fail on files this project doesn't own.
-exclude = [
-  ".tox/**",
-  ".venv/**",
-  "**/site-packages/**",
-  "**/node_modules/**",
-  "docs/_build/**",
-]
-
 [formatting]
 array_auto_expand = false
 array_auto_collapse = false
